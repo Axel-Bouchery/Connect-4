@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CONNECT 4</title>
+     <script src="/static/Monster-Meg-and-Dia.js" defer></script>
+    <link rel="stylesheet" href="/styles/style.css" />
+  </head>
+
+  <body
+    class="game-page"
+    data-game-over="{{if .GameOver}}true{{else}}false{{end}}"
+    data-message="{{.Message}}"
+  >
+
+    <!-- Audio -->
+     <div class="audio-container">
+        <audio id="background-music" autoplay loop>
+        <source src="/static/Monster-Meg-and-Dia.ogg" type="audio/ogg">
+        <source src="/static/Monster-Meg-and-Dia.mp3" type="audio/mpeg">
+    </audio>
+    <button id="play-pause-btn" class="play-pause-button" aria-label="Play/Pause">
+        <img id="audio-icon" src="/icons/audio.png" alt="Audio"  style="display:non"; height="20px">
+        <img id="audio-mute-icon" src="/icons/audio_mute.png" alt="Audio Mute" style="display:non"; height="20px">
+    </button>
+     </div>
+    <div class="game-container">
+      <h1 class="game-title">CONNECT 4</h1>
+
+      <div class="game-status">
+        {{if .GameOver}}
+        <p class="game-message">{{.Message}}</p>
+        {{else}}
+        <p>
+          Turn : {{if eq .CurrentPlayer "red"}}
+          <span class="player-red">Red</span>
+          {{else}}
+          <span class="player-yellow">Yellow</span>
+          {{end}}
+        </p>
+        {{end}}
+      </div>
+
+      <!-- board.html -->
+      <div id="board">{{ template "board" . }}</div> 
+
+      <script>
+        function updateBoard() {
+          fetch("/board") // from the GO
+            .then((response) => response.text())
+            .then((html) => {
+              const container = document.querySelector("#board");
+              container.innerHTML = html;
+            })
+            .catch((err) => console.error("Erreur update board:", err));
+        }
+
+        // 0.2s refresh
+        setInterval(updateBoard, 1000);
+
+        // first refresh
+        updateBoard();
+      </script>
+
+      <!--New game button-->
+      <div class="game-controls">
+        <a href="/reset" class="new-game-button">
+          <span>NEW GAME</span>
+        </a>
+        <a href="/" class="home-button">
+          <p class="home-p">HOME</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Pop-up -->
+    <div id="popupOverlay" class="popup-overlay">
+      <div class="popup">
+        <div class="popup-header">
+          <h2>Ma fenêtre pop-up</h2>
+          <button id="closePopup" class="close-btn">&times;</button>
+        </div>
+        <!--New game button-->
+        <div class="popup-content">
+          <div class="game-controls">
+            <a href="/reset" class="new-game-button">
+              <span>NEW GAME</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

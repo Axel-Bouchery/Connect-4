@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONNECT 4</title>
+    <script src="/script.js" defer></script>
+    <script src="/static/Monster-Meg-and-Dia.js" defer></script>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+
+<body class="home-page">
+    <!-- Audio -->
+     <div class="audio-container">
+        <audio id="background-music" autoplay loop>
+        <source src="/static/Monster-Meg-and-Dia.ogg" type="audio/ogg">
+        <source src="/static/Monster-Meg-and-Dia.mp3" type="audio/mpeg">
+    </audio>
+    <button id="play-pause-btn" class="play-pause-button" aria-label="Play/Pause">
+        <img id="audio-icon" src="/icons/audio.png" alt="Audio"  style="display:non"; height="20px">
+        <img id="audio-mute-icon" src="/icons/audio_mute.png" alt="Audio Mute" style="display:non"; height="20px">
+    </button>
+     </div>
+    
+    <!-- Animated background -->
+    <div class="animated-bg"></div>
+
+    <!-- Animated Particles -->
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+    <span class="star"></span>
+
+    <div class="profil">
+        <a>
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </a>
+    </div>
+
+    <div class="home-container">
+        <h1 class="home-title">CONNECT 4</h1>
+
+        <div class="game-info">
+            <p>2 Players: Red vs Yellow</p>
+            <p>Align 4 pieces of your color to win the game</p>
+            <p>Good Luck and Have Fun !</p>
+        </div>
+
+        <a href="/game" class="play-button">
+            <span class="button-text">PLAY</span>
+        </a>
+    </div>
+</body>
+</html>

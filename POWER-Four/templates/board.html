@@ -1,0 +1,13 @@
+{{ define "board"}}
+<div class="board">
+  {{range $rowIndex, $row := .Board}} {{range $colIndex, $cell := $row}} {{if
+  $.GameOver}}
+  <div class="cell {{if $cell}}{{$cell}}{{end}}"></div>
+  {{else}}
+  <a
+    href="/play?col={{$colIndex}}"
+    class="cell {{if $cell}}{{$cell}}{{end}}"
+  ></a>
+  {{end}} {{end}} {{end}}
+</div>
+{{end}}
